@@ -301,8 +301,16 @@ export default function Workbench({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tool: view, target, type }),
       });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error);
+      let d;
+      try {
+        d = JSON.parse(await r.text());
+      } catch {
+        throw new Error('Server pemeriksaan mengirim respons yang tidak valid (HTTP ' + r.status + '). Coba lagi nanti. Jika berulang, periksa proxy atau log server.');
+      }
+      if (!r.ok) throw new Error(typeof d?.error === 'string' ? d.error : 'Pemeriksaan gagal (HTTP ' + r.status + ').');
+      if (!d || typeof d !== 'object' || !('result' in d)) {
+        throw new Error('Server tidak mengirim hasil pemeriksaan. Coba lagi nanti.');
+      }
       setResult(d.result);
       if (!d.historySaved) setNotice('Pemeriksaan selesai, tetapi riwayat gagal disimpan.');
       await loadHistory();
