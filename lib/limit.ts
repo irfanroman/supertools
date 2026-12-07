@@ -1,0 +1,2 @@
+import {db} from './db';
+export async function limit(key:string,max:number){const rows=await db()`INSERT INTO workbench_limits(key,count,window_start) VALUES (${key},1,now()) ON CONFLICT (key) DO UPDATE SET count=CASE WHEN workbench_limits.window_start < now()-interval '1 minute' THEN 1 ELSE workbench_limits.count+1 END, window_start=CASE WHEN workbench_limits.window_start < now()-interval '1 minute' THEN now() ELSE workbench_limits.window_start END RETURNING count`;if(rows[0].count>max)throw new Error('Terlalu banyak permintaan. Coba lagi dalam satu menit.');}

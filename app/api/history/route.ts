@@ -1,0 +1,2 @@
+import {session} from '@/lib/auth';import {db} from '@/lib/db';
+export async function GET(){const user=await session();if(!user)return Response.json({error:'Login diperlukan'},{status:401});try{const rows=await db()`SELECT id,tool,target,created_at FROM workbench_history WHERE user_id=${user} ORDER BY created_at DESC LIMIT 30`;return Response.json({rows})}catch{return Response.json({error:'Riwayat tidak dapat dimuat'},{status:503})}}
