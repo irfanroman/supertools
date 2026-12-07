@@ -343,8 +343,10 @@ export default function Workbench({
     setError('');
     setNotice('');
     try {
-      const r = await fetch(`/api/preview?token=${encodeURIComponent(token)}`, {
-        method: 'DELETE',
+      const r = await fetch('/api/preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', token }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
@@ -446,8 +448,12 @@ export default function Workbench({
             className="nav"
             onClick={async () => {
               if (authenticated) {
-                await fetch('/api/auth', { method: 'DELETE' });
-                location.reload();
+                const r = await fetch('/api/auth', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ action: 'logout' }),
+                });
+                if (r.ok) location.reload();
               } else setShowLogin(true);
             }}
           >

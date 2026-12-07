@@ -59,8 +59,18 @@ export async function POST(req: Request) {
   if (!validOrigin(req)) return Response.json({ error: 'Origin tidak valid' }, { status: 403 });
 
   try {
+    const body = await req.json();
+    if (body?.action === 'delete') {
+      const token = String(body.token || '');
+      if (!TOKEN_PATTERN.test(token)) {
+        return Response.json({ error: 'Token tidak valid' }, { status: 400 });
+      }
+      await db()`DELETE FROM workbench_previews WHERE token = ${token} AND user_id = ${user}`;
+      return Response.json({ ok: true });
+    }
+
     await limit('preview:' + user, 15);
-    const parsed = createSchema.parse(await req.json());
+    const parsed = createSchema.parse(body);
     const host = domain(parsed.domain);
     const { ip } = validatePublicIp(parsed.ip);
     const protocol = 'https';
