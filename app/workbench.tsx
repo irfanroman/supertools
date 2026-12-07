@@ -1,5 +1,6 @@
 'use client';
 import SuperviewResult from './superview-result';
+import SnapShot from './snap-shot';
 import { useEffect, useRef, useState, FormEvent } from 'react';
 import {
   Globe,
@@ -40,6 +41,13 @@ const dnsTypes: Array<{ value: string; hint: string }> = [
 ];
 
 const tools = [
+  {
+    id: 'snap-shot',
+    name: 'Snap & Shot',
+    label: 'COMMANDS',
+    description: 'Simpan, cari, dan salin command pengecekan server.',
+    icon: Command,
+  },
   {
     id: 'superview',
     name: 'Superview',
@@ -431,10 +439,6 @@ export default function Workbench({
             {t.name}
           </button>
         ))}
-        <button className={'nav history-link ' + (view === 'history' ? 'active' : '')} onClick={() => navigate('history')}>
-          <Clock size={18} />
-          Activity history
-        </button>
         <div className="sidebar-bottom">
           <div className="private-tag">
             <ShieldCheck size={16} /> PRIVATE WORKSPACE
@@ -571,42 +575,8 @@ export default function Workbench({
                 ))}
               </section>
             </>
-          ) : view === 'history' ? (
-            <section className="panel">
-              <div className="section-title">
-                <h2>Recent activity</h2>
-                <button onClick={loadHistory}>Refresh</button>
-              </div>
-              {historyError && <p className="error">{historyError}</p>}
-              {history.length ? (
-                history.map((h) => (
-                  <button
-                    className="history-row"
-                    key={h.id}
-                    onClick={() => {
-                      navigate(h.tool);
-                      if (h.tool === 'preview' && h.target.includes(' @ ')) {
-                        const [d, ip] = h.target.split(' @ ');
-                        setPreviewDomain(d.trim());
-                        setPreviewIp(ip.trim());
-                      } else {
-                        setTarget(h.target);
-                      }
-                    }}
-                  >
-                    <b>{h.target}</b>
-                    <span>{tools.find((t) => t.id === h.tool)?.name}</span>
-                    <time>{new Date(h.created_at).toLocaleString('id-ID')}</time>
-                  </button>
-                ))
-              ) : (
-                <div className="empty">
-                  <Clock size={32} />
-                  <h3>Belum ada pemeriksaan</h3>
-                  <p>Jalankan sebuah tool untuk mulai mencatat aktivitas.</p>
-                </div>
-              )}
-            </section>
+          ) : view === 'snap-shot' ? (
+            <SnapShot />
           ) : view === 'preview' ? (
             <>
               <section className="panel">

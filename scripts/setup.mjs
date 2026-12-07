@@ -11,3 +11,5 @@ await sql`CREATE INDEX IF NOT EXISTS workbench_previews_user_expires_idx ON work
 const salt=randomBytes(16).toString('hex');const hash=scryptSync(process.env.ADMIN_PASSWORD,salt,64).toString('hex');
 await sql`INSERT INTO workbench_users(id,email,password_hash) VALUES (${randomUUID()},${process.env.ADMIN_USERNAME.toLowerCase()},${salt+':'+hash}) ON CONFLICT (email) DO NOTHING`;
 console.log('Schema ready; admin account created if it did not exist.');
+
+await sql`CREATE TABLE IF NOT EXISTS workbench_snaps (id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES workbench_users(id) ON DELETE CASCADE, title text NOT NULL, command text NOT NULL, notes text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now()`;

@@ -1,7 +1,7 @@
 import { session } from '@/lib/auth';
 import Workbench from './workbench';
 
-const VALID_VIEWS = new Set(['overview', 'superview', 'dns', 'whois', 'ssl', 'http', 'preview', 'cpanel', 'history']);
+const VALID_VIEWS = new Set(['overview', 'snap-shot', 'superview', 'dns', 'whois', 'ssl', 'http', 'preview', 'cpanel']);
 
 export default async function Page({
   searchParams,
