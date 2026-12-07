@@ -932,13 +932,13 @@ export default function Workbench({
                         {busy ? 'Checking…' : 'Run check'}
                       </button>
                     </div>
-                    <p className="hint">
-                      {view === 'dns'
-                        ? 'Hingga 25 probe global · lokasi mengikuti probe yang tersedia saat pengecekan.'
-                        : view === 'whois'
+                    {view !== 'dns' && (
+                      <p className="hint">
+                        {view === 'whois'
                           ? 'Data RDAP mengikuti ketersediaan registry. Sebagian ccTLD dan data privat mungkin tidak tersedia.'
                           : 'Hasil diperiksa langsung saat kamu menjalankan tool.'}
-                    </p>
+                      </p>
+                    )}
                   </form>
                 )}
                 {error && (
@@ -1018,10 +1018,6 @@ export default function Workbench({
                                       'Unknown location'}
                                     , {row.probe?.country || '--'}
                                   </strong>
-                                  <small>
-                                    {row.probe?.network || 'Probe'} ·{' '}
-                                    {row.result?.resolver || row.probe?.resolvers?.join(', ') || 'default resolver'}
-                                  </small>
                                 </div>
                                 <div className="dns-answer">
                                   {row.result?.answers?.map((a) => a.value).join(', ') ||

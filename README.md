@@ -23,7 +23,7 @@ Setup creates only `workbench_*` tables and an admin if that username does not a
 
 ## Features and limits
 
-- DNS: Global DNS measurements via Globalping, up to 25 probes per run. Probe locations vary with availability. Unauthenticated public API limits currently list up to 250 measurements/hour and 50 probes/measurement. No token configured; rate limits apply.
+- DNS: Direct parallel queries to 24 global public DNS resolvers (Google, Cloudflare, Quad9, OpenDNS, Level3, Verisign, Comodo, NextDNS, UltraDNS, Control D, CIRA, DNS.SB, DNS.WATCH, SafeDNS, CleanBrowsing, Gcore, AdGuard, Yandex, APNIC, TWNIC Quad101, HiNet, KT, AliDNS, DNSPod) across A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, and PTR records with no third-party API quota limits.
 - WHOIS/RDAP: IANA discovery and registry RDAP over HTTPS. Unsupported ccTLDs return an explicit unavailable result; legacy TCP WHOIS fallback is not implemented.
 - TLS: certificate issuer, validity, expiry, hostname/chain authorization, negotiated protocol and cipher. This is not an exhaustive TLS security audit.
 - HTTP: status, headers, redirects and time to response headers (not browser page load). Public IP validation and address pinning on every redirect; maximum five redirects, standard HTTP(S) ports only.
